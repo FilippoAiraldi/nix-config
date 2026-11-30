@@ -11,17 +11,7 @@
   };
 
   outputs = inputs: {
-    nixosConfigurations = {
-      energy = inputs.nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-        modules = [ ./hosts/energy ];
-      };
-
-      xps = inputs.nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs; };
-        modules = [ ./hosts/xps ];
-      };
-    };
+    nixosConfigurations = { };
 
     formatter.x86_64-linux = inputs.nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
   };
