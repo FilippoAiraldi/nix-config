@@ -9,6 +9,7 @@
         variant = "";
       };
     };
+    gnome.gcr-ssh-agent.enable = false; # conflicts with programs.ssh.startAgent (see ../workstation.nix)
     printing.enable = true;
     pulseaudio.enable = false;
     pipewire = {
