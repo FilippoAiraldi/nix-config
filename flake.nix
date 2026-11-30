@@ -23,7 +23,12 @@
   };
 
   outputs = inputs: {
-    nixosConfigurations = { };
+    nixosConfigurations = {
+      tud-wsl = inputs.nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs; };
+        modules = [ ./hosts/tud-wsl ];
+      };
+    };
 
     formatter.x86_64-linux = inputs.nixpkgs.legacyPackages.x86_64-linux.nixfmt-tree;
   };
