@@ -8,4 +8,11 @@
         isNormalUser = true;
       };
     };
+
+  flake.modules.darwin.users =
+    { config, ... }:
+    {
+      users.users.${config.primaryUser}.home = "/Users/${config.primaryUser}";
+      system.primaryUser = config.primaryUser;
+    };
 }

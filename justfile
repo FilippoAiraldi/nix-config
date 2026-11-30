@@ -1,20 +1,21 @@
 # Variables (override via environment or `just --set`)
-hostname := `hostname -s`
-flake    := ".#" + hostname
+hostname    := `hostname -s`
+flake       := ".#" + hostname
+rebuild_cmd := if os() == "macos" { "darwin-rebuild" } else { "nixos-rebuild" }
 
 # List available recipes (running `just` runs this recipe, since it is first)
 [private]
 default:
     @just --list
 
-# Rebuild the NixOS configuration
-nixos-rebuild flake=flake:
-    @echo "Rebuilding NixOS configuration..."
-    sudo nixos-rebuild switch --flake {{flake}}
-    @echo "NixOS rebuild complete."
+# Rebuild the NixOS/nix-darwin configuration
+switch flake=flake:
+    @echo "Rebuilding with {{rebuild_cmd}}..."
+    sudo {{rebuild_cmd}} switch --flake {{flake}}
+    @echo "Rebuild complete."
 
 # Stage all changes (flakes ignore untracked files) and rebuild
-rebuild: && (nixos-rebuild)
+rebuild flake=flake: && (switch flake)
     git add .
 
 # Run Nix garbage collection
