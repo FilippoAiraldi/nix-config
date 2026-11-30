@@ -20,7 +20,6 @@
 
     # https://wiki.nixos.org/wiki/Plymouth
     consoleLogLevel = 0;
-    initrd.verbose = false;
     kernelParams = [
       "quiet" # suppress most text before plymouth starts
       "splash" # use a splash instead of blank screen (for plymouth)
