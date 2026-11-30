@@ -17,9 +17,7 @@ The repo is forked from and follows [Alex Nabokikh's config](https://github.com/
     ├── profile/         # Identity and shared appearance settings
     ├── programs/        # Program-oriented modules, mostly for Home Manager
     ├── base.nix         # Composes features into server and WSL hosts
-    ├── flake-parts.nix  # Flake-parts module integrations
-    ├── formatter.nix    # Repository-wide Nix formatter
-    ├── systems.nix      # Systems supported by per-system outputs
+    ├── systems.nix      # Supported systems and per-system outputs (e.g., formatter)
     └── *.nix            # Repository-level features for one or more module classes
 ```
 
