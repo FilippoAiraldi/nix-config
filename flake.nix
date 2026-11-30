@@ -24,6 +24,11 @@
 
   outputs = inputs: {
     nixosConfigurations = {
+      tud-vm = inputs.nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs; };
+        modules = [ ./hosts/tud-vm ];
+      };
+
       tud-wsl = inputs.nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };
         modules = [ ./hosts/tud-wsl ];
