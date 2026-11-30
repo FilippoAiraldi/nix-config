@@ -82,7 +82,10 @@
           };
 
           # companion packages & programs
-          home.packages = [ hyprpicker ocr ];
+          home.packages = [
+            hyprpicker
+            ocr
+          ];
           programs = {
             hyprshot = {
               enable = true;
