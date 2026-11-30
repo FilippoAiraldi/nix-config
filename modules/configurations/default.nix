@@ -20,11 +20,6 @@ let
       default = { };
       description = "${kind} system configurations";
     };
-
-  mkSystems =
-    { builder, extraModules }:
-    lib.mapAttrs (_: cfg: builder { modules = extraModules ++ [ cfg.module ]; });
-
   mkChecks =
     prefix:
     lib.mapAttrsToList (
@@ -33,6 +28,18 @@ let
           built.config.system.build.toplevel;
       }
     );
+
+  mkSystems =
+    { builder, extraModules }:
+    lib.mapAttrs (_: cfg: builder { modules = extraModules ++ [ cfg.module ]; });
+
+  darwinConfigurations = mkSystems {
+    builder = inputs.nix-darwin.lib.darwinSystem;
+    extraModules = [
+      inputs.home-manager.darwinModules.home-manager
+      { nixpkgs.hostPlatform = lib.mkDefault "aarch64-darwin"; }
+    ];
+  } config.configurations.darwin;
 
   nixosConfigurations = mkSystems {
     builder = inputs.nixpkgs.lib.nixosSystem;
@@ -50,12 +57,18 @@ let
 in
 {
   options.configurations = {
+    darwin = mkConfigurationsOption "nix-darwin";
     nixos = mkConfigurationsOption "NixOS";
     wsl = mkConfigurationsOption "NixOS-WSL";
   };
 
   config.flake = {
+    inherit darwinConfigurations;
     nixosConfigurations = lib.attrsets.unionOfDisjoint nixosConfigurations wslConfigurations;
-    checks = lib.mkMerge (mkChecks "nixos" nixosConfigurations ++ mkChecks "wsl" wslConfigurations);
+    checks = lib.mkMerge (
+      mkChecks "darwin" darwinConfigurations
+      ++ mkChecks "nixos" nixosConfigurations
+      ++ mkChecks "wsl" wslConfigurations
+    );
   };
 }

@@ -1,5 +1,5 @@
 {
-  description = "NixOS configs for my machines";
+  description = "NixOS & nix-darwin configs for my machines";
 
   inputs = {
     flake-parts = {
@@ -17,6 +17,10 @@
     };
     hyprmod = {
       url = "github:BlueManCZ/hyprmod";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixos-hardware = {
