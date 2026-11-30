@@ -7,7 +7,10 @@
   ...
 }:
 {
-  imports = [ inputs.home-manager.nixosModules.home-manager ];
+  imports = [
+    inputs.home-manager.nixosModules.home-manager
+    ./locale.nix
+  ];
 
   options.user.name = lib.mkOption {
     type = lib.types.str;
