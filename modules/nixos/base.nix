@@ -1,47 +1,47 @@
+# Baseline shared by all hosts.
 {
   config,
   inputs,
+  lib,
   pkgs,
   ...
 }:
 {
-  imports = [
-    inputs.home-manager.nixosModules.home-manager
-    ../common/base.nix
-  ];
+  imports = [ inputs.home-manager.nixosModules.home-manager ];
 
-  boot = {
-    consoleLogLevel = 0;
-    kernelPackages = pkgs.linuxPackages_latest;
-    kernelParams = [ "quiet" ];
-    loader = {
-      efi.canTouchEfiVariables = true;
-      systemd-boot = {
-        enable = true;
-        configurationLimit = 10;
-      };
-      timeout = 0;
+  options.user.name = lib.mkOption {
+    type = lib.types.str;
+    description = "Primary username for this system (set per host).";
+  };
+
+  config = {
+    nixpkgs.config.allowUnfree = false;
+
+    nix = {
+      channel.enable = false;
+
+      settings.experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
+
+      optimise.automatic = true;
     };
-    plymouth.enable = true;
+
+    programs.bash.enable = true;
+
+    users.users.${config.user.name} = {
+      description = "Filippo Airaldi";
+      extraGroups = [ "wheel" ];
+      isNormalUser = true;
+      shell = pkgs.bash;
+    };
+
+    home-manager = {
+      useGlobalPkgs = true;
+      useUserPackages = true;
+      extraSpecialArgs = { inherit inputs; };
+      users.${config.user.name}.imports = [ ../home/base.nix ];
+    };
   };
-
-  systemd.services.NetworkManager-wait-online.enable = false;
-
-  # CLI tools and the macOS docker shim live in modules/home/packages.nix.
-  virtualisation.podman = {
-    enable = true;
-    dockerCompat = true;
-  };
-
-  users.users.${config.user.name} = {
-    description = "Alexander Nabokikh";
-    extraGroups = [
-      "networkmanager"
-      "wheel"
-    ];
-    isNormalUser = true;
-    shell = config.programs.zsh.package;
-  };
-
-  security.sudo.wheelNeedsPassword = false;
 }
