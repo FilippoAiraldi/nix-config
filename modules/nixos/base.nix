@@ -10,6 +10,7 @@
   imports = [
     inputs.home-manager.nixosModules.home-manager
     ./locale.nix
+    ./nixvim.nix
     ./packages.nix
   ];
 
