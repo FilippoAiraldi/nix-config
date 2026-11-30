@@ -1,44 +1,25 @@
-{ lib, pkgs, ... }:
 {
   programs = {
     git = {
       enable = true;
       settings = {
         user = {
-          name = "Alexander Nabokikh";
-          email = "alexander.nabokikh@olx.pl";
+          name = "Filippo Airaldi";
+          email = "filippoairaldi@gmail.com";
         };
+        safe.directory = "/etc/nixos/home";
         pull.rebase = true;
       };
-      signing = {
-        key = "C5810093";
-        format = "openpgp";
-        signByDefault = true;
-      };
     };
 
-    gpg.enable = true;
-
-    diff-so-fancy = {
+    delta = {
       enable = true;
       enableGitIntegration = true;
-    };
-
-    lazygit = {
-      enable = true;
-      settings = {
-        gui.showNumstatInFilesView = true;
-        git.diffRenderers = [
-          {
-            command = "diff-so-fancy";
-          }
-        ];
+      options = {
+        keep-plus-minus-markers = true;
+        line-numbers = true;
+        navigate = true;
       };
     };
-  };
-
-  services.gpg-agent = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
-    enable = true;
-    pinentry.package = pkgs.pinentry-gnome3;
   };
 }
