@@ -24,6 +24,11 @@
 
   outputs = inputs: {
     nixosConfigurations = {
+      crappy-server = inputs.nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit inputs; };
+        modules = [ ./hosts/crappy-server ];
+      };
+
       tud-vm = inputs.nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };
         modules = [ ./hosts/tud-vm ];
