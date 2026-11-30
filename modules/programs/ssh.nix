@@ -1,6 +1,11 @@
 {
   flake.modules.homeManager.ssh =
-    { config, lib, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       inherit (lib.hm.dag) entryAfter;
       inherit (config.sops) placeholder;
@@ -35,12 +40,14 @@
         includes = [ config.sops.templates."ssh-hosts".path ];
         settings = {
           "*" = {
-            AddKeysToAgent = "yes";
-            ForwardX11 = "yes";
-            ForwardX11Trusted = "yes";
+            AddKeysToAgent = "3h";
             IdentitiesOnly = "yes";
             ServerAliveInterval = 60;
             User = config.home.username;
+          }
+          // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+            ForwardX11 = "yes";
+            ForwardX11Trusted = "yes";
           };
         }
         // lib.mapAttrs' mkHostConfigEntry hosts;
