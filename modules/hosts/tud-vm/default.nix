@@ -11,7 +11,6 @@ in
       nixos.desktop
       nixos.display-manager
       nixos.hyprland
-      nixos.mango
       nixos.private-desktop
     ];
 

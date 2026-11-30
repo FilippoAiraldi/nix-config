@@ -78,7 +78,6 @@
     "flake-utils": {
       "inputs": {
         "systems": [
-          "mangowm",
           "scenefx",
           "systems"
         ]
@@ -165,48 +164,6 @@
       "original": {
         "owner": "denful",
         "repo": "import-tree",
-        "type": "github"
-      }
-    },
-    "mangobar": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1792161466,
-        "narHash": "sha256-+/DKOdbwZli2WNHFXPOP5xXDKvNjRiXPz+wZDBNhNQg=",
-        "owner": "mangowm",
-        "repo": "mangobar",
-        "rev": "f543ddd3af0073a6cfaf17cda1b4926b8a27806c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "mangowm",
-        "repo": "mangobar",
-        "type": "github"
-      }
-    },
-    "mangowm": {
-      "inputs": {
-        "flake-parts": "flake-parts_2",
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "scenefx": "scenefx"
-      },
-      "locked": {
-        "lastModified": 1791960140,
-        "narHash": "sha256-vD+rKSVcVLsKR/yGce1tvgcYuuxSc/7tcrtqIvTAKOA=",
-        "owner": "mangowm",
-        "repo": "mango",
-        "rev": "1cfb497eea7b18a2fb8372321b7927629208436a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "mangowm",
-        "repo": "mango",
         "type": "github"
       }
     },
@@ -326,8 +283,6 @@
         "hyprexpo": "hyprexpo",
         "hyprmod": "hyprmod",
         "import-tree": "import-tree",
-        "mangobar": "mangobar",
-        "mangowm": "mangowm",
         "nixos-hardware": "nixos-hardware",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
@@ -359,7 +314,6 @@
       "inputs": {
         "flake-utils": "flake-utils",
         "nixpkgs": [
-          "mangowm",
           "nixpkgs"
         ],
         "systems": "systems"
