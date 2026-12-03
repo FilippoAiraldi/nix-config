@@ -10,10 +10,10 @@ in
     generic.nixSettings
     generic.primaryUser
     generic.profile
-    nixos.bash
     nixos.locale
     nixos.nixvim
     nixos.packages
+    nixos.shell
     nixos.users
   ];
 
@@ -64,6 +64,7 @@ in
       darwin.locale
       darwin.nixvim
       darwin.packages
+      darwin.shell
       darwin.users
     ];
     home-manager.sharedModules = [
