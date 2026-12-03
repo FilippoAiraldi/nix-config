@@ -3,19 +3,22 @@ let
   inherit (config.flake.modules) generic darwin nixos homeManager;
 in
 {
-  flake.modules.nixos.core.imports = [
-    generic.homeManagerIntegration
-    generic.hostName
-    generic.isVM
-    generic.nixSettings
-    generic.primaryUser
-    generic.profile
-    nixos.locale
-    nixos.nixvim
-    nixos.packages
-    nixos.shell
-    nixos.users
-  ];
+  flake.modules.nixos.core = {
+    imports = [
+      generic.homeManagerIntegration
+      generic.hostName
+      generic.isVM
+      generic.nixSettings
+      generic.primaryUser
+      generic.profile
+      nixos.locale
+      nixos.nixvim
+      nixos.packages
+      nixos.shell
+      nixos.users
+    ];
+    home-manager.sharedModules = [ homeManager.bash ];
+  };
 
   flake.modules.nixos.personal = {
     imports = [
@@ -71,12 +74,12 @@ in
       homeManager.pi-coding-agent
       homeManager.secrets
       homeManager.ssh
+      homeManager.zsh
     ];
   };
 
   flake.modules.homeManager.base.imports = [
     generic.profile
-    homeManager.bash
     homeManager.eza
     homeManager.fzf
     homeManager.git
