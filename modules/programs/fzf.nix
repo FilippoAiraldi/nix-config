@@ -12,8 +12,6 @@
       programs = {
         fzf = {
           enable = true;
-          enableBashIntegration = true;
-
           defaultCommand = "${lib.getExe pkgs.fd} --type f --hidden --follow --exclude .git";
           defaultOptions = [
             "--bind '?:toggle-preview'"
