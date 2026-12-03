@@ -15,9 +15,8 @@ The repo is forked from and follows [Alex Nabokikh's config](https://github.com/
 └── modules/
     ├── ai/              # AI features (a Nix module plus the code it runs)
     ├── configurations/  # Instantiates hosts and generates system checks
-    ├── darwin/          # macOS-only system features
     ├── hosts/           # Hosts definitions
-    ├── nixos/           # NixOS-only system features
+    ├── nixos/           # NixOS and Darwin system features
     ├── profile/         # Identity and shared appearance settings
     ├── programs/        # Program-oriented modules, mostly for Home Manager
     ├── base.nix         # Composes features into hosts
