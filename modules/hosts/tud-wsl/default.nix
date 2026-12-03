@@ -5,7 +5,7 @@ let
 in
 {
   configurations.wsl.${hostName}.module = {
-    imports = [ config.flake.modules.nixos.private ];
+    imports = [ config.flake.modules.nixos.personal ];
     nixpkgs.hostPlatform = "x86_64-linux";
     system.stateVersion = "25.11";
 
