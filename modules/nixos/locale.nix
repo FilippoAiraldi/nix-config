@@ -7,4 +7,10 @@
       i18n.defaultLocale = config.profile.locale.default;
       i18n.extraLocaleSettings = config.profile.locale.extra;
     };
+
+  flake.modules.darwin.locale =
+    { config, ... }:
+    {
+      time.timeZone = config.profile.locale.timezone;
+    };
 }
