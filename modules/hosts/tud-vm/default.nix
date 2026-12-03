@@ -11,7 +11,7 @@ in
       nixos.desktop
       nixos.display-manager
       nixos.hyprland
-      nixos.private-desktop
+      nixos.personal-desktop
     ];
 
     inherit hostName;

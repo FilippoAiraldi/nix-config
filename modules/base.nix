@@ -1,9 +1,9 @@
 { config, ... }:
 let
-  inherit (config.flake.modules) generic nixos homeManager;
+  inherit (config.flake.modules) generic darwin nixos homeManager;
 in
 {
-  flake.modules.nixos.common.imports = [
+  flake.modules.nixos.core.imports = [
     generic.homeManagerIntegration
     generic.hostName
     generic.isVM
@@ -17,9 +17,9 @@ in
     nixos.users
   ];
 
-  flake.modules.nixos.private = {
+  flake.modules.nixos.personal = {
     imports = [
-      nixos.common
+      nixos.core
       nixos.ssh
     ];
     home-manager.sharedModules = [
@@ -29,15 +29,15 @@ in
     ];
   };
 
-  flake.modules.nixos.private-desktop.imports = [
-    nixos.private
+  flake.modules.nixos.personal-desktop.imports = [
+    nixos.personal
     nixos.boot-desktop
     nixos.networking-desktop
     nixos.style
   ];
 
   flake.modules.nixos.server.imports = [
-    nixos.common
+    nixos.core
     generic.localIPAddr
     nixos.ai-chat
     nixos.ai-chat-webui
@@ -53,6 +53,25 @@ in
     nixos.secrets
     nixos.services
   ];
+
+  flake.modules.darwin.personal-desktop = {
+    imports = [
+      generic.homeManagerIntegration
+      generic.hostName
+      generic.nixSettings
+      generic.primaryUser
+      generic.profile
+      darwin.locale
+      darwin.nixvim
+      darwin.packages
+      darwin.users
+    ];
+    home-manager.sharedModules = [
+      homeManager.pi-coding-agent
+      homeManager.secrets
+      homeManager.ssh
+    ];
+  };
 
   flake.modules.homeManager.base.imports = [
     generic.profile
