@@ -1,8 +1,7 @@
 { inputs, ... }:
-{
-  flake.modules.nixos.nixvim = {
+let
+  common = {
     imports = [
-      inputs.nixvim.nixosModules.nixvim
       ../programs/nixvim/_config/autocmds.nix
       ../programs/nixvim/_config/keymaps.nix
       ../programs/nixvim/_config/opts.nix
@@ -15,4 +14,15 @@
       defaultEditor = true;
     };
   };
+in
+{
+  flake.modules.nixos.nixvim.imports = [
+    inputs.nixvim.nixosModules.nixvim
+    common
+  ];
+
+  flake.modules.darwin.nixvim.imports = [
+    inputs.nixvim.nixDarwinModules.nixvim
+    common
+  ];
 }
