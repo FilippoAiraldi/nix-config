@@ -7,10 +7,8 @@ in
     generic.homeManagerIntegration
     generic.hostName
     generic.isVM
-    generic.nixosHomeEnv
     generic.nixSettings
     generic.primaryUser
-    generic.primaryUserHome
     generic.profile
     nixos.bash
     nixos.locale
@@ -55,17 +53,6 @@ in
     nixos.secrets
     nixos.services
   ];
-
-  flake.modules.generic = {
-    homeManagerIntegration.home-manager = {
-      useGlobalPkgs = true;
-      useUserPackages = true;
-      sharedModules = [ homeManager.base ];
-    };
-    nixosHomeEnv = {
-      environment.variables.NIXOS_HOME = "/etc/nixos/home";
-    };
-  };
 
   flake.modules.homeManager.base.imports = [
     generic.profile
